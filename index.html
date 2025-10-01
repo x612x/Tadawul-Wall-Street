@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tadawul Wall Street - منصة التداول الاحترافية</title>
+    <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/mg8R6f9W/Untitled.jpg">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-image">
+                        <img src="https://i.postimg.cc/mg8R6f9W/Untitled.jpg" alt="Tadawul Wall Street Logo" width="60" height="30">
+                    </div>
+                    <div class="logo-text">
+                        <h1>Tadawul Wall Street</h1>
+                        <p>منصة التداول الاحترافية</p>
+                    </div>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#recommendations">التوصيات</a></li>
+                    <li><a href="#live-charts">الرسوم البيانية</a></li>
+                    <li><a href="#analysis">التحليل الفني</a></li>
+                    <li><a href="#education">التعليم</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                    <li id="authButtons">
+                        <a href="#" class="btn btn-outline" onclick="openLoginModal()">تسجيل دخول</a>
+                        <a href="#" class="btn btn-primary" onclick="openRegisterModal()">إنشاء حساب</a>
+                    </li>
+                    <li id="userMenu" style="display: none;">
+                        <div class="user-dropdown">
+                            <button class="user-btn" onclick="toggleUserMenu()">
+                                <span id="userName">المستخدم</span>
+                                <span class="dropdown-arrow">▼</span>
+                            </button>
+                            <div class="dropdown-menu" id="userDropdown">
+                                <a href="#" onclick="showUserDashboard()">لوحة التحكم</a>
+                                <a href="#" onclick="showUserProfile()">الملف الشخصي</a>
+                                <a href="#" onclick="showUserRecommendations()">توصياتي</a>
+                                <a href="#" onclick="logout()">تسجيل الخروج</a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <div class="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-icon">
+                        <div class="hero-logo">
+                            <img src="https://i.postimg.cc/mg8R6f9W/Untitled.jpg" alt="Tadawul Wall Street Logo" width="200" height="100">
+                        </div>
+                    </div>
+                    <div class="hero-text">
+                        <h1>منصة التداول الاحترافية الرائدة</h1>
+                        <p>توصيات وتحليلات حصرية للسوق الأمريكي مع فريق من الخبراء السعوديين ذوي الخبرة الطويلة</p>
+                        
+                        <!-- Statistics -->
+                        <div class="stats-container">
+                            <div class="stat-item">
+                                <span class="stat-number">+5000</span>
+                                <span class="stat-label">متداول نشط</span>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-item">
+                                <span class="stat-number">24/7</span>
+                                <span class="stat-label">دعم فني</span>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-item">
+                                <span class="stat-number">95%</span>
+                                <span class="stat-label">معدل النجاح</span>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-item">
+                                <span class="stat-number">+10</span>
+                                <span class="stat-label">سنوات خبرة</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="smoothScroll('#recommendations')">شاهد التوصيات</button>
+                            <button class="btn btn-outline" onclick="smoothScroll('#live-charts')">شاهد الرسوم البيانية</button>
+                            <button class="btn btn-outline" onclick="openContactModal()">احصل على توصيات مجانية</button>
+                        </div>
+                        
+                        <!-- Contact Section -->
+                        <div class="contact-section">
+                            <p>تواصل معنا مباشرة:</p>
+                            <div class="contact-buttons">
+                                <a href="https://wa.me/966544887906" target="_blank" class="contact-btn whatsapp">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                                    </svg>
+                                    <span>واتساب</span>
+                                </a>
+                                <a href="https://www.tiktok.com/@tadawulwallstreet" target="_blank" class="contact-btn tiktok">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                                    </svg>
+                                    <span>تيك توك</span>
+                                </a>
+                                <a href="https://x.com/TadawulStreet" target="_blank" class="contact-btn twitter">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                    </svg>
+                                    <span>منصة X</span>
+                                </a>
+                                <a href="mailto:TadawulWallStreet@hotmail.com" class="contact-btn email">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                    </svg>
+                                    <span>إيميل</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Dashboard -->
+        <section id="dashboard" class="live-dashboard">
+            <div class="container">
+                <h2 class="section-title">لوحة التحكم الحية</h2>
+                <div class="dashboard-grid">
+                    <!-- Top Traders -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>أفضل المتداولين</h3>
+                            <span class="card-icon">🏆</span>
+                        </div>
+                        <div class="traders-list">
+                            <div class="trader-item">
+                                <div class="trader-rank">1</div>
+                                <div class="trader-info">
+                                    <h4>أحمد</h4>
+                                    <p>السوق</p>
+                                    <div class="trader-stats">
+                                        <span>النجاح: 94%</span>
+                                        <span class="profit">24.5%+</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="trader-item">
+                                <div class="trader-rank">2</div>
+                                <div class="trader-info">
+                                    <h4>سارة</h4>
+                                    <p>الاستثمار</p>
+                                    <div class="trader-stats">
+                                        <span>النجاح: 91%</span>
+                                        <span class="profit">19.8%+</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="trader-item">
+                                <div class="trader-rank">3</div>
+                                <div class="trader-info">
+                                    <h4>محمد</h4>
+                                    <p>التداول</p>
+                                    <div class="trader-stats">
+                                        <span>النجاح: 88%</span>
+                                        <span class="profit">16.2%+</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Latest Recommendations -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>آخر التوصيات</h3>
+                            <span class="card-icon">🔥</span>
+                        </div>
+                        <div class="recommendations-list">
+                            <div class="recommendation-item">
+                                <div class="rec-time">منذ 2 ساعة</div>
+                                <div class="rec-details">
+                                    <h4>GBP/USD</h4>
+                                    <p>تداول يومي مدعوم بخط اتجاه صاعد</p>
+                                    <span class="confidence">ثقة: 85%</span>
+                                </div>
+                                <button class="btn btn-buy">شراء</button>
+                            </div>
+                            <div class="recommendation-item">
+                                <div class="rec-time">منذ 3 ساعات</div>
+                                <div class="rec-details">
+                                    <h4>GOOGL</h4>
+                                    <p>نقطة المدار: 100.25</p>
+                                    <p>هدف: 105.50</p>
+                                    <span class="confidence">ثقة: 78%</span>
+                                </div>
+                                <button class="btn btn-sell">بيع</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Market Overview -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>نظرة عامة على السوق</h3>
+                            <span class="card-icon">📊</span>
+                        </div>
+                        <div class="market-overview">
+                            <div class="market-item">
+                                <span class="symbol">AAPL</span>
+                                <span class="price">254.63</span>
+                                <span class="change positive">(0.08%+) 0.20+</span>
+                            </div>
+                            <div class="market-item">
+                                <span class="symbol">GOOGL</span>
+                                <span class="price">243.47</span>
+                                <span class="change negative">(0.33%-) 0.81-</span>
+                            </div>
+                            <div class="market-item">
+                                <span class="symbol">TSLA</span>
+                                <span class="price">444.72</span>
+                                <span class="change positive">(0.34%+) 1.51+</span>
+                            </div>
+                            <div class="market-item">
+                                <span class="symbol">AMZN</span>
+                                <span class="price">219.57</span>
+                                <span class="change negative">(1.17%-) 2.60-</span>
+                            </div>
+                            <div class="market-item">
+                                <span class="symbol">BTC/USD</span>
+                                <span class="price">114,000</span>
+                                <span class="change negative">(0.31%-) 354-</span>
+                            </div>
+                            <div class="market-item">
+                                <span class="symbol">ETH/USD</span>
+                                <span class="price">4,145.0</span>
+                                <span class="change negative">(1.75%-) 73.80-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Charts -->
+        <section id="live-charts" class="live-charts">
+            <div class="container">
+                <h2 class="section-title">الرسوم البيانية المباشرة</h2>
+                <p class="section-subtitle">متابعة السوق الأمريكي مباشرة مع تحليل فني متقدم</p>
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <span class="live-badge">📈 مباشر</span>
+                            <h3>Apple (AAPL)</h3>
+                        </div>
+                        <div class="chart-visual">
+                            <div class="trading-chart">
+                                <svg viewBox="0 0 300 60" class="chart-svg">
+                                    <polyline points="10,50 30,45 50,40 70,35 90,30 110,25 130,20 150,15 170,18 190,12 210,8 230,5 250,3 270,2 290,1" 
+                                              stroke="#22c55e" stroke-width="2" fill="none"/>
+                                    <circle cx="290" cy="1" r="3" fill="#22c55e"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="chart-footer">
+                            <span class="change positive">+2.4%</span>
+                            <span class="price">$189.25</span>
+                        </div>
+                        <div class="chart-details">
+                            <span class="volume">حجم: 45.2M</span>
+                            <span class="time">دقيقة واحدة</span>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <span class="live-badge">🚗 مباشر</span>
+                            <h3>Tesla (TSLA)</h3>
+                        </div>
+                        <div class="chart-visual">
+                            <div class="trading-chart">
+                                <svg viewBox="0 0 300 60" class="chart-svg">
+                                    <polyline points="10,45 30,40 50,38 70,35 90,32 110,28 130,25 150,22 170,20 190,18 210,15 230,12 250,10 270,8 290,6" 
+                                              stroke="#22c55e" stroke-width="2" fill="none"/>
+                                    <circle cx="290" cy="6" r="3" fill="#22c55e"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="chart-footer">
+                            <span class="change positive">+1.8%</span>
+                            <span class="price">$245.67</span>
+                        </div>
+                        <div class="chart-details">
+                            <span class="volume">حجم: 28.7M</span>
+                            <span class="time">دقيقة واحدة</span>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <span class="live-badge">💻 مباشر</span>
+                            <h3>Microsoft (MSFT)</h3>
+                        </div>
+                        <div class="chart-visual">
+                            <div class="trading-chart">
+                                <svg viewBox="0 0 300 60" class="chart-svg">
+                                    <polyline points="10,20 30,25 50,28 70,32 90,35 110,38 130,40 150,42 170,45 190,48 210,50 230,52 250,54 270,56 290,58" 
+                                              stroke="#ef4444" stroke-width="2" fill="none"/>
+                                    <circle cx="290" cy="58" r="3" fill="#ef4444"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="chart-footer">
+                            <span class="change negative">-0.7%</span>
+                            <span class="price">$378.90</span>
+                        </div>
+                        <div class="chart-details">
+                            <span class="volume">حجم: 32.1M</span>
+                            <span class="time">دقيقة واحدة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services">
+            <div class="container">
+                <h2 class="section-title">خدماتنا المميزة</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">📊</div>
+                        <h3>تحليل فني متقدم</h3>
+                        <p>تحليلات دقيقة للسوق الأمريكي مع فريق من الخبراء السعوديين</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">📈</div>
+                        <h3>توصيات يومية</h3>
+                        <p>توصيات حصرية ومحدثة يومياً لأفضل الفرص الاستثمارية</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🎯</div>
+                        <h3>دعم فني 24/7</h3>
+                        <p>فريق دعم متاح على مدار الساعة لمساعدتك في قراراتك</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">💼</div>
+                        <h3>إدارة المخاطر</h3>
+                        <p>استراتيجيات متقدمة لإدارة المخاطر وحماية رأس المال</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Section -->
+        <section id="analysis" class="analysis">
+            <div class="container">
+                <h2 class="section-title">التحليل الفني</h2>
+                <div class="analysis-content">
+                    <div class="analysis-text">
+                        <h3>من السوق الأمريكي إلى متداولينا</h3>
+                        <p>توصيات وتحليلات يومية بإشراف سعوديين بخبرة +10 سنوات. معنا... تداولك أوضح وأذكى</p>
+                        <ul class="analysis-features">
+                            <li>تحليل فني متقدم للسوق الأمريكي</li>
+                            <li>توصيات مدعومة بأبحاث عميقة</li>
+                            <li>متابعة مستمرة للأداء</li>
+                            <li>دعم فني متخصص</li>
+                        </ul>
+                        <button class="btn btn-primary">شاهد التحاليل</button>
+                    </div>
+                    <div class="analysis-visual">
+                        <div class="chart-placeholder">
+                            <div class="chart-bars">
+                                <div class="bar" style="height: 60%"></div>
+                                <div class="bar" style="height: 80%"></div>
+                                <div class="bar" style="height: 45%"></div>
+                                <div class="bar" style="height: 90%"></div>
+                                <div class="bar" style="height: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="education">
+            <div class="container">
+                <h2 class="section-title">التعليم والتدريب</h2>
+                <div class="education-tabs">
+                    <button class="edu-tab-btn active" onclick="showEduTab('basics')">أساسيات التداول</button>
+                    <button class="edu-tab-btn" onclick="showEduTab('advanced')">متقدم</button>
+                    <button class="edu-tab-btn" onclick="showEduTab('strategies')">الاستراتيجيات</button>
+                </div>
+                <div class="edu-content">
+                    <!-- أساسيات التداول -->
+                    <div id="basics-content" class="edu-tab-content active">
+                        <div class="edu-grid">
+                            <div class="course-card">
+                                <div class="course-icon">📚</div>
+                                <h4>مقدمة في التداول</h4>
+                                <p>تعلم أساسيات التداول في الأسواق المالية الأمريكية</p>
+                                <ul class="course-topics">
+                                    <li>• فهم الأسواق المالية</li>
+                                    <li>• أنواع الأوراق المالية</li>
+                                    <li>• أوقات التداول</li>
+                                    <li>• المصطلحات الأساسية</li>
+                                </ul>
+                                <span class="course-level">مبتدئ</span>
+                                <div class="course-duration">⏱️ 2 ساعة</div>
+                            </div>
+                            <div class="course-card">
+                                <div class="course-icon">💰</div>
+                                <h4>إدارة رأس المال</h4>
+                                <p>كيفية إدارة أموالك بذكاء في التداول</p>
+                                <ul class="course-topics">
+                                    <li>• تحديد حجم المركز</li>
+                                    <li>• حساب المخاطر</li>
+                                    <li>• توزيع المحفظة</li>
+                                    <li>• حماية رأس المال</li>
+                                </ul>
+                                <span class="course-level">مبتدئ</span>
+                                <div class="course-duration">⏱️ 1.5 ساعة</div>
+                            </div>
+                            <div class="course-card">
+                                <div class="course-icon">📈</div>
+                                <h4>قراءة الرسوم البيانية</h4>
+                                <p>تعلم قراءة وفهم الرسوم البيانية الأساسية</p>
+                                <ul class="course-topics">
+                                    <li>• أنواع الرسوم البيانية</li>
+                                    <li>• الشموع اليابانية</li>
+                                    <li>• خطوط الدعم والمقاومة</li>
+                                    <li>• الحجم والسعر</li>
+                                </ul>
+                                <span class="course-level">مبتدئ</span>
+                                <div class="course-duration">⏱️ 2.5 ساعة</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- متقدم -->
+                    <div id="advanced-content" class="edu-tab-content">
+                        <div class="edu-grid">
+                            <div class="course-card">
+                                <div class="course-icon">📊</div>
+                                <h4>التحليل الفني المتقدم</h4>
+                                <p>تقنيات التحليل الفني المتقدمة للسوق الأمريكي</p>
+                                <ul class="course-topics">
+                                    <li>• المؤشرات الفنية</li>
+                                    <li>• أنماط الشموع</li>
+                                    <li>• فيبوناتشي</li>
+                                    <li>• التحليل المتعدد الأطر الزمنية</li>
+                                </ul>
+                                <span class="course-level">متوسط</span>
+                                <div class="course-duration">⏱️ 4 ساعات</div>
+                            </div>
+                            <div class="course-card">
+                                <div class="course-icon">🧠</div>
+                                <h4>التحليل الأساسي</h4>
+                                <p>تحليل الشركات والأخبار الاقتصادية</p>
+                                <ul class="course-topics">
+                                    <li>• قراءة التقارير المالية</li>
+                                    <li>• تحليل الأرباح</li>
+                                    <li>• الأخبار الاقتصادية</li>
+                                    <li>• تأثير السياسة النقدية</li>
+                                </ul>
+                                <span class="course-level">متوسط</span>
+                                <div class="course-duration">⏱️ 3.5 ساعة</div>
+                            </div>
+                            <div class="course-card">
+                                <div class="course-icon">⚡</div>
+                                <h4>التداول اليومي</h4>
+                                <p>استراتيجيات التداول قصير المدى</p>
+                                <ul class="course-topics">
+                                    <li>• Scalping</li>
+                                    <li>• Day Trading</li>
+                                    <li>• إدارة الوقت</li>
+                                    <li>• النفسية في التداول</li>
+                                </ul>
+                                <span class="course-level">متقدم</span>
+                                <div class="course-duration">⏱️ 5 ساعات</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الاستراتيجيات -->
+                    <div id="strategies-content" class="edu-tab-content">
+                        <div class="edu-grid">
+                            <div class="course-card">
+                                <div class="course-icon">🎯</div>
+                                <h4>استراتيجية Swing Trading</h4>
+                                <p>التداول على المدى المتوسط (أيام إلى أسابيع)</p>
+                                <ul class="course-topics">
+                                    <li>• تحديد نقاط الدخول والخروج</li>
+                                    <li>• إدارة المراكز الطويلة</li>
+                                    <li>• تحليل الاتجاهات</li>
+                                    <li>• استخدام المؤشرات</li>
+                                </ul>
+                                <span class="course-level">متوسط</span>
+                                <div class="course-duration">⏱️ 3 ساعات</div>
+                            </div>
+                            <div class="course-card">
+                                <div class="course-icon">💎</div>
+                                <h4>استراتيجية Value Investing</h4>
+                                <p>الاستثمار في القيمة (المدى الطويل)</p>
+                                <ul class="course-topics">
+                                    <li>• تحليل القيمة العادلة</li>
+                                    <li>• اختيار الأسهم الرابحة</li>
+                                    <li>• بناء المحفظة</li>
+                                    <li>• الصبر والاستثمار طويل المدى</li>
+                                </ul>
+                                <span class="course-level">متقدم</span>
+                                <div class="course-duration">⏱️ 4.5 ساعة</div>
+                            </div>
+                            <div class="course-card">
+                                <div class="course-icon">🚀</div>
+                                <h4>استراتيجية Momentum</h4>
+                                <p>ركوب الموجة والاستفادة من الزخم</p>
+                                <ul class="course-topics">
+                                    <li>• تحديد الأسهم المتصاعدة</li>
+                                    <li>• استخدام Breakout</li>
+                                    <li>• إدارة المخاطر</li>
+                                    <li>• التوقيت المثالي</li>
+                                </ul>
+                                <span class="course-level">متقدم</span>
+                                <div class="course-duration">⏱️ 3.5 ساعة</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">من نحن</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>إدارة سعودية بخبرة أكثر من 10 سنوات بالسوق الأمريكي</h3>
+                        <p>جايين نشارك خبرتنا معكم... والرزق بيد الله 🙏</p>
+                        <div class="about-stats">
+                            <div class="stat">
+                                <span class="stat-number">+10</span>
+                                <span class="stat-label">سنوات خبرة</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">5000+</span>
+                                <span class="stat-label">متداول نشط</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">95%</span>
+                                <span class="stat-label">معدل النجاح</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <div class="image-placeholder">
+                            <span>🇺🇸</span>
+                            <p>السوق الأمريكي</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h2>تواصل معنا</h2>
+                        <div class="contact-item">
+                            <span class="contact-icon">📱</span>
+                            <div>
+                                <h4>واتساب</h4>
+                                <p>0544887906</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📧</span>
+                            <div>
+                                <h4>البريد الإلكتروني</h4>
+                                <p>TadawulWallStreet@hotmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <div>
+                                <h4>العنوان</h4>
+                                <p>الرياض، المملكة العربية السعودية</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h3>أرسل لنا رسالة</h3>
+                        
+                        <!-- تنبيه الاتصال -->
+                        <div class="contact-notice">
+                            <p><strong>💡 ملاحظة:</strong> إذا واجهت مشكلة في الإرسال، يمكنك التواصل مباشرة عبر:</p>
+                            <div class="contact-alternatives">
+                                <a href="mailto:TadawulWallStreet@hotmail.com" class="contact-alt email">
+                                    <span>📧 إيميل: TadawulWallStreet@hotmail.com</span>
+                                </a>
+                                <a href="https://wa.me/966544887906" target="_blank" class="contact-alt whatsapp">
+                                    <span>📱 واتساب: 0544887906</span>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <form id="contactForm" onsubmit="handleContact(event)">
+                            <div class="form-group">
+                                <input type="text" name="name" placeholder="الاسم الكامل" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" name="phone" placeholder="رقم الهاتف" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea name="message" placeholder="رسالتك" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tadawul Wall Street</h3>
+                    <p>منصة التداول الاحترافية الرائدة في السوق الأمريكي</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#recommendations">التوصيات</a></li>
+                        <li><a href="#live-charts">الرسوم البيانية</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <div class="social-links">
+                        <a href="https://wa.me/966544887906" target="_blank">واتساب</a>
+                        <a href="https://www.tiktok.com/@tadawulwallstreet" target="_blank">تيك توك</a>
+                        <a href="https://x.com/TadawulStreet" target="_blank">منصة X</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Tadawul Wall Street. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تسجيل الدخول</h2>
+                <span class="close" onclick="closeLoginModal()">&times;</span>
+            </div>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <input type="email" id="loginEmail" placeholder="البريد الإلكتروني" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="loginPassword" placeholder="كلمة المرور" required>
+                </div>
+                <button type="submit" class="btn btn-primary">تسجيل الدخول</button>
+                <p class="switch-form">
+                    ليس لديك حساب؟ <a href="#" onclick="switchToRegister()">إنشاء حساب جديد</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إنشاء حساب جديد</h2>
+                <span class="close" onclick="closeRegisterModal()">&times;</span>
+            </div>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <input type="text" id="registerName" placeholder="الاسم الكامل" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="registerEmail" placeholder="البريد الإلكتروني" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="registerPassword" placeholder="كلمة المرور (6 أحرف على الأقل)" required>
+                </div>
+                <button type="submit" class="btn btn-primary">إنشاء الحساب</button>
+                <p class="switch-form">
+                    لديك حساب بالفعل؟ <a href="#" onclick="switchToLogin()">تسجيل الدخول</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Email Verification Modal -->
+    <div id="emailVerificationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>التحقق من الإيميل</h2>
+                <span class="close" onclick="closeEmailVerificationModal()">&times;</span>
+            </div>
+            <div class="verification-info">
+                <p>تم إرسال رمز التحقق إلى:</p>
+                <p class="email-display" id="emailDisplay">-</p>
+                <p>يرجى إدخال الرمز المرسل إليك</p>
+            </div>
+            <form id="emailVerificationForm" onsubmit="handleEmailVerification(event)">
+                <div class="form-group">
+                    <input type="text" id="emailCode" placeholder="رمز التحقق (6 أرقام)" maxlength="6" required>
+                </div>
+                <button type="submit" class="btn btn-primary">تحقق من الرمز</button>
+                <p class="resend-code">
+                    لم تستلم الرمز؟ <a href="#" onclick="resendEmailCode()">إعادة الإرسال</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
